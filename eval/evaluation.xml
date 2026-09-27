@@ -1,0 +1,42 @@
+<evaluation>
+   <qa_pair>
+      <question>Run discover_service on the repository at eval/fixtures/checkout_service. What logging framework does it detect?</question>
+      <answer>slf4j</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/checkout_service. What traffic archetype does it classify this service as: request_response, event_driven, scheduled, hybrid, or unknown?</question>
+      <answer>request_response</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/notification_worker. What traffic archetype does it classify this service as?</question>
+      <answer>event_driven</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/checkout_service. Does it flag a duplicate-field logging-config bug (the same %X{field} pattern appearing twice in one log line format)? Answer yes or no.</question>
+      <answer>yes</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/checkout_service. How many total log statements does it find across the whole repository?</question>
+      <answer>6</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/checkout_service, then pass every discovered log statement into classify_log_statements using the archetype discover_service detected. Find the log statement whose text mentions a "soft decline" and report its verdict exactly as returned (the verdict field, not a paraphrase).</question>
+      <answer>unknown_keep</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/notification_worker, then classify its log statements using the archetype discover_service detected. Which verdict does the log statement whose text mentions a retry constant receive?</question>
+      <answer>flag_for_human_review</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/checkout_service. What tracing library does it report as detected?</question>
+      <answer>opentelemetry</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/checkout_service to get its log statements and detected archetype (request_response). Take the statement whose text is exactly "Entering getOrder handler" and classify it twice with classify_log_statements: once using the archetype discover_service actually detected, and once forcing archetype to "event_driven" instead. Does the verdict change between the two runs? Answer yes or no.</question>
+      <answer>yes</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Run discover_service on eval/fixtures/notification_worker. What is the exact relative file path (as discover_service reports it) that contains every log statement discovered in that repository?</question>
+      <answer>worker.py</answer>
+   </qa_pair>
+</evaluation>
