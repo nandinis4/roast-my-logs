@@ -264,6 +264,7 @@ async def classify_log_statements_tool(params: ClassifyLogStatementsInput) -> st
             {
                 "file_path": r.statement.file_path,
                 "line_number": r.statement.line_number,
+                "raw_text": r.statement.raw_text,
                 "verdict": r.verdict.value,
                 "phase": r.phase.value if r.phase else None,
                 "reason": r.reason,
@@ -582,7 +583,7 @@ async def generate_report_tool(params: GenerateReportInput) -> str:
 
     results: list[ClassificationResult] = []
     for row in classified.get("results", []):
-        stmt = LogStatement(file_path=row["file_path"], line_number=row["line_number"], raw_text="")
+        stmt = LogStatement(file_path=row["file_path"], line_number=row["line_number"], raw_text=row.get("raw_text", ""))
         results.append(
             ClassificationResult(
                 statement=stmt,

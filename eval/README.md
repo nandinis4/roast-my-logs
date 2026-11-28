@@ -55,4 +55,4 @@ All 10 questions exercise the credential-free, repo-only tools (`discover_servic
 `classify_log_statements`). The four Splunk-backed tools (`check_splunk_volume`,
 `check_splunk_cost`, `check_operational_safety`, `verify_post_change`) are not
 covered here because they need a live Splunk instance and are not yet tested
-against real Splunk data — see the main README's "what v1 doesn't do" section.
+against real Splunk data — see "What's tested, and what isn't" in the main README.
